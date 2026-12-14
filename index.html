@@ -47,13 +47,10 @@
   <div class="linha"></div>
   <p class="frase">“Mãe, a saudade é o amor que fica. Este cantinho é para entrar, olhar suas fotos, ouvir sua voz nos vídeos e recordar de você — hoje e sempre.”</p>
 
-  <h2>FOTOS</h2>
+  <p style="margin-top:30px"><a href="index.html" style="color:#cbb98a;margin:0 12px">📷 Fotos</a><a href="videos.html" style="color:#cbb98a;margin:0 12px">🎬 Vídeos</a></p>
+  <h2 id="fotos-titulo">FOTOS</h2>
   <div class="galeria" id="fotos"></div>
   <p class="vazio" id="fotos-vazio">As fotos dela serão colocadas aqui.</p>
-
-  <h2>VÍDEOS</h2>
-  <div class="galeria" id="videos"></div>
-  <p class="vazio" id="videos-vazio">Os vídeos dela serão colocados aqui.</p>
 
   <footer>
     Memorial feito com amor pelo filho, Matheus.<br>
@@ -184,7 +181,7 @@
   const galVideos = document.getElementById("videos");
   VIDEOS.forEach(v => {
     const fig = document.createElement("figure");
-    fig.innerHTML = `<video src="${v.arquivo}" controls preload="metadata"></video>` +
+    fig.innerHTML = `<video src="${v.arquivo}" poster="${v.arquivo.replace("videos/","videos/posters/").replace(".mp4",".jpg")}" controls preload="none" playsinline></video>` +
       (v.legenda ? `<figcaption>${v.legenda}</figcaption>` : "");
     galVideos.appendChild(fig);
   });
