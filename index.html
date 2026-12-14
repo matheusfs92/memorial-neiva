@@ -170,22 +170,22 @@
   ];
 
   const galFotos = document.getElementById("fotos");
-  FOTOS.forEach(f => {
+  if (galFotos) FOTOS.forEach(f => {
     const fig = document.createElement("figure");
     fig.innerHTML = `<img src="${f.arquivo}" alt="Foto de Neiva Farias da Silva" loading="lazy">` +
       (f.legenda ? `<figcaption>${f.legenda}</figcaption>` : "");
     galFotos.appendChild(fig);
   });
-  if (FOTOS.length) document.getElementById("fotos-vazio").remove();
+  if (galFotos && FOTOS.length) document.getElementById("fotos-vazio").remove();
 
   const galVideos = document.getElementById("videos");
-  VIDEOS.forEach(v => {
+  if (galVideos) VIDEOS.forEach(v => {
     const fig = document.createElement("figure");
     fig.innerHTML = `<video src="${v.arquivo}" poster="${v.arquivo.replace("videos/","videos/posters/").replace(".mp4",".jpg")}" controls preload="none" playsinline></video>` +
       (v.legenda ? `<figcaption>${v.legenda}</figcaption>` : "");
     galVideos.appendChild(fig);
   });
-  if (VIDEOS.length) document.getElementById("videos-vazio").remove();
+  if (galVideos && VIDEOS.length) document.getElementById("videos-vazio").remove();
 </script>
 </body>
 </html>
