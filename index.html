@@ -54,7 +54,7 @@
       <div class="sub">42 vídeos para ouvir a voz dela</div>
     </a>
     <a class="cartao" href="recados.html">
-      <img src="fotos/foto09.jpg" alt="Recados para Neiva Farias da Silva">
+      <img id="capa-recados" src="fotos/foto09.jpg" alt="Recados para Neiva Farias da Silva">
       <div class="titulo">💌 RECADOS</div>
       <div class="sub">Mensagens de carinho para ela</div>
     </a>
@@ -67,15 +67,19 @@
 <script>
   const capaFotos = document.getElementById("capa-fotos");
   const capaVideos = document.getElementById("capa-videos");
+  const capaRecados = document.getElementById("capa-recados");
   capaFotos.style.transition = "opacity .8s ease";
   capaVideos.style.transition = "opacity .8s ease";
+  capaRecados.style.transition = "opacity .8s ease";
   function trocar() {
-    capaFotos.style.opacity = 0; capaVideos.style.opacity = 0;
+    capaFotos.style.opacity = 0; capaVideos.style.opacity = 0; capaRecados.style.opacity = 0;
     setTimeout(() => {
       capaFotos.src = "fotos/foto" + String(1 + Math.floor(Math.random()*63)).padStart(2,"0") + ".jpg";
       capaVideos.src = "videos/posters/video" + String(1 + Math.floor(Math.random()*42)).padStart(2,"0") + ".jpg";
       capaFotos.onload = () => capaFotos.style.opacity = 1;
       capaVideos.onload = () => capaVideos.style.opacity = 1;
+      capaRecados.src = "fotos/foto" + String(1 + Math.floor(Math.random()*63)).padStart(2,"0") + ".jpg";
+      capaRecados.onload = () => capaRecados.style.opacity = 1;
     }, 800);
   }
   trocar();
