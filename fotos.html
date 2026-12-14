@@ -169,6 +169,8 @@
     { arquivo: "videos/video42.mp4", legenda: "" },
   ];
 
+  const embaralhar = a => { for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+  embaralhar(FOTOS); embaralhar(VIDEOS);
   const galFotos = document.getElementById("fotos");
   if (galFotos) FOTOS.forEach(f => {
     const fig = document.createElement("figure");
