@@ -15,6 +15,11 @@
     text-align: center;
   }
   .vela { font-size: 44px; margin-bottom: 10px; }
+  .retrato {
+    width: min(280px, 72vw); aspect-ratio: 4/5; object-fit: cover; object-position: top;
+    border-radius: 18px; border: 3px solid rgba(203,185,138,.7);
+    box-shadow: 0 12px 40px rgba(0,0,0,.5); margin-bottom: 22px;
+  }
   h1 { font-size: clamp(30px, 6vw, 52px); font-weight: normal; letter-spacing: 1px; }
   .datas { color: #cbb98a; margin-top: 10px; font-size: 18px; font-style: italic; }
   .frase {
@@ -36,6 +41,7 @@
 </head>
 <body>
   <div class="vela">🕯️</div>
+  <img class="retrato" src="fotos/foto08.jpg" alt="Neiva Farias da Silva">
   <h1>Neiva Farias da Silva</h1>
   <p class="datas" id="datas"></p>
   <div class="linha"></div>
@@ -57,7 +63,16 @@
 <script>
   // Lista de fotos e vídeos: basta acrescentar o nome do arquivo aqui.
   const FOTOS = [
-    // { arquivo: "fotos/foto1.jpg", legenda: "" },
+    { arquivo: "fotos/foto08.jpg", legenda: "" },
+    { arquivo: "fotos/foto01.jpg", legenda: "" },
+    { arquivo: "fotos/foto09.jpg", legenda: "" },
+    { arquivo: "fotos/foto02.jpg", legenda: "" },
+    { arquivo: "fotos/foto03.jpg", legenda: "" },
+    { arquivo: "fotos/foto06.jpg", legenda: "" },
+    { arquivo: "fotos/foto07.jpg", legenda: "" },
+    { arquivo: "fotos/foto10.jpg", legenda: "" },
+    { arquivo: "fotos/foto04.jpg", legenda: "" },
+    { arquivo: "fotos/foto05.jpg", legenda: "" },
   ];
   const VIDEOS = [
     // { arquivo: "videos/video1.mp4", legenda: "" },
