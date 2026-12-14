@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memorial — Neiva Farias da Silva</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: linear-gradient(180deg, #1a1626 0%, #241d38 55%, #17131f 100%);
+    color: #f3ead8;
+    min-height: 100vh;
+    padding: 48px 20px 64px;
+    text-align: center;
+  }
+  .vela { font-size: 44px; margin-bottom: 10px; }
+  h1 { font-size: clamp(30px, 6vw, 52px); font-weight: normal; letter-spacing: 1px; }
+  .datas { color: #cbb98a; margin-top: 10px; font-size: 18px; font-style: italic; }
+  .frase {
+    max-width: 640px; margin: 34px auto 0; font-size: clamp(17px, 3.4vw, 21px);
+    line-height: 1.7; font-style: italic; color: #e8dcc0;
+  }
+  h2 { font-weight: normal; margin: 56px 0 20px; font-size: 26px; color: #cbb98a; letter-spacing: 2px; }
+  .galeria {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px; max-width: 1000px; margin: 0 auto;
+  }
+  .galeria figure { background: rgba(255,255,255,.05); border: 1px solid rgba(203,185,138,.35); border-radius: 12px; padding: 8px; }
+  .galeria img, .galeria video { width: 100%; border-radius: 8px; display: block; }
+  .galeria figcaption { padding: 10px 4px 4px; font-size: 15px; color: #d9cba6; font-style: italic; }
+  .vazio { color: #9b8f74; font-style: italic; max-width: 560px; margin: 0 auto; line-height: 1.6; }
+  footer { margin-top: 70px; color: #9b8f74; font-size: 14px; line-height: 1.7; }
+  .linha { width: 120px; height: 1px; background: #cbb98a; margin: 28px auto 0; opacity: .6; }
+</style>
+</head>
+<body>
+  <div class="vela">🕯️</div>
+  <h1>Neiva Farias da Silva</h1>
+  <p class="datas" id="datas"></p>
+  <div class="linha"></div>
+  <p class="frase">“Mãe, a saudade é o amor que fica. Este cantinho é para entrar, olhar suas fotos, ouvir sua voz nos vídeos e recordar de você — hoje e sempre.”</p>
+
+  <h2>FOTOS</h2>
+  <div class="galeria" id="fotos"></div>
+  <p class="vazio" id="fotos-vazio">As fotos dela serão colocadas aqui.</p>
+
+  <h2>VÍDEOS</h2>
+  <div class="galeria" id="videos"></div>
+  <p class="vazio" id="videos-vazio">Os vídeos dela serão colocados aqui.</p>
+
+  <footer>
+    Memorial feito com amor pelo filho, Matheus.<br>
+    Para sempre em nossos corações. 🤍
+  </footer>
+
+<script>
+  // Lista de fotos e vídeos: basta acrescentar o nome do arquivo aqui.
+  const FOTOS = [
+    // { arquivo: "fotos/foto1.jpg", legenda: "" },
+  ];
+  const VIDEOS = [
+    // { arquivo: "videos/video1.mp4", legenda: "" },
+  ];
+
+  const galFotos = document.getElementById("fotos");
+  FOTOS.forEach(f => {
+    const fig = document.createElement("figure");
+    fig.innerHTML = `<img src="${f.arquivo}" alt="Foto de Neiva Farias da Silva" loading="lazy">` +
+      (f.legenda ? `<figcaption>${f.legenda}</figcaption>` : "");
+    galFotos.appendChild(fig);
+  });
+  if (FOTOS.length) document.getElementById("fotos-vazio").remove();
+
+  const galVideos = document.getElementById("videos");
+  VIDEOS.forEach(v => {
+    const fig = document.createElement("figure");
+    fig.innerHTML = `<video src="${v.arquivo}" controls preload="metadata"></video>` +
+      (v.legenda ? `<figcaption>${v.legenda}</figcaption>` : "");
+    galVideos.appendChild(fig);
+  });
+  if (VIDEOS.length) document.getElementById("videos-vazio").remove();
+</script>
+</body>
+</html>
